@@ -68,7 +68,13 @@ jobs:
 
       - name: Compilar APK debug
         run: |
-          buildozer android debug
+          set -o pipefail
+          buildozer android debug 2>&1 | tee buildozer.log
+
+      - name: Mostrar últimas líneas del log si falla
+        if: failure() && hashFiles('buildozer.log') != ''
+        run: |
+          tail -n 80 buildozer.log
 
       - name: Subir APK como artefacto descargable
         uses: actions/upload-artifact@v4

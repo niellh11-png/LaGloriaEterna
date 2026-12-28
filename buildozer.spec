@@ -10,6 +10,7 @@ source.include_patterns = core/*,assets/*,assets/crests/*
 
 version = 0.1.0
 requirements = python3,kivy
+p4a.branch = develop
 
 orientation = portrait
 fullscreen = 0

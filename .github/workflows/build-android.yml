@@ -25,11 +25,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
       - name: Instalar dependencias del sistema para Buildozer
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            git zip unzip openjdk-17-jdk python3-pip autoconf automake \
+            git zip unzip python3-pip autoconf automake \
             libtool libltdl-dev patch ccache lbzip2 pkg-config \
             zlib1g-dev libncurses5-dev libncursesw5-dev \
             libtinfo5 cmake libffi-dev libssl-dev
